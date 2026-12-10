@@ -588,20 +588,18 @@
       transition: width 0.2s ease-out;
     }
 
-    /* —— 图片预览（滚轮缩放、拖动平移） —— */
-    html.lb-open,
-    html.lb-open body {
-      overflow: hidden;
-    }
-
+    /* —— 图片预览（与拼图工具灯箱同一套缩放/拖动） —— */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 80;
       display: flex;
-      background: rgba(15, 20, 32, 0.88);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 0;
+      background: rgba(15, 23, 42, 0.62);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
       touch-action: none;
     }
 
@@ -610,87 +608,66 @@
     }
 
     .lightbox-panel {
-      display: flex;
-      flex-direction: column;
       width: 100%;
       height: 100%;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: none;
     }
 
     .lightbox-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      padding: 10px 12px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
       padding-top: max(10px, env(safe-area-inset-top));
-      color: #e8edf5;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.72);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .lightbox-title {
-      flex: 1;
+    .lightbox-bar .title {
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 14px;
-      font-weight: 600;
+      flex: 1;
     }
 
-    .lightbox-actions {
+    .lightbox-bar .bar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
 
-    .lightbox-zoom {
-      min-width: 3.2em;
-      font-size: 13px;
+    .lightbox-bar .zoom-val {
       font-variant-numeric: tabular-nums;
+      min-width: 3.2em;
       text-align: right;
       color: #cbd5e1;
+      font-size: 13px;
     }
-
-    .lightbox-btn {
-      height: 32px;
-      padding: 0 12px;
-      color: #e8edf5;
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow: none;
-    }
-
-    .lightbox-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .lightbox-close {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      font-size: 22px;
-      line-height: 1;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 0;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    .lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
 
     .lightbox-body {
-      position: relative;
       flex: 1;
       min-height: 0;
       overflow: hidden;
+      position: relative;
+      padding: 0;
+      text-align: center;
       cursor: grab;
       touch-action: none;
       user-select: none;
+      background: transparent;
     }
 
     .lightbox-body.is-dragging {
@@ -705,15 +682,41 @@
       transform-origin: center center;
       will-change: transform;
       line-height: 0;
+      backface-visibility: hidden;
     }
 
     .lightbox-stage img {
       display: block;
       max-width: none;
       max-height: none;
+      width: auto;
+      height: auto;
       border-radius: 6px;
-      box-shadow: var(--shadow-pop);
+      background: transparent;
       pointer-events: none;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      image-rendering: auto;
+    }
+
+    .lightbox-body.is-dragging .lightbox-stage img {
+      box-shadow: none;
+    }
+
+    .lightbox-bar .btn {
+      height: 32px;
+      padding: 0 14px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+    }
+
+    .lightbox-bar .btn:hover:not(:disabled),
+    .lightbox-bar .btn:active:not(:disabled) {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: none;
     }
 
     /* —— 提示 —— */
@@ -850,19 +853,19 @@
     </section>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
-    <div class="lightbox-panel">
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
       <div class="lightbox-bar">
-        <span class="lightbox-title" id="lightboxTitle">图片</span>
-        <div class="lightbox-actions">
-          <span class="lightbox-zoom" id="lightboxZoom" aria-live="polite">100%</span>
-          <button type="button" class="btn btn-sm lightbox-btn" id="lightboxReset">适应屏幕</button>
-          <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览">×</button>
+        <span class="title" id="lightboxTitle">图片</span>
+        <div class="bar-actions">
+          <span class="zoom-val" id="lightboxZoomVal" aria-live="polite">100%</span>
+          <button type="button" class="btn" id="btnLightboxReset" title="恢复适应窗口的大小">重置</button>
+          <button type="button" class="btn" id="btnLightboxClose" title="Esc 也能关闭">关闭</button>
         </div>
       </div>
       <div class="lightbox-body" id="lightboxBody">
         <div class="lightbox-stage" id="lightboxStage">
-          <img id="lightboxImage" alt="" />
+          <img id="lightboxImage" alt="预览图" />
         </div>
       </div>
     </div>
@@ -1008,9 +1011,9 @@
     itemList: document.getElementById("itemList"),
     lightbox: document.getElementById("lightbox"),
     lightboxTitle: document.getElementById("lightboxTitle"),
-    lightboxZoom: document.getElementById("lightboxZoom"),
-    lightboxReset: document.getElementById("lightboxReset"),
-    lightboxClose: document.getElementById("lightboxClose"),
+    lightboxZoomVal: document.getElementById("lightboxZoomVal"),
+    btnLightboxClose: document.getElementById("btnLightboxClose"),
+    btnLightboxReset: document.getElementById("btnLightboxReset"),
     lightboxBody: document.getElementById("lightboxBody"),
     lightboxStage: document.getElementById("lightboxStage"),
     lightboxImage: document.getElementById("lightboxImage"),
@@ -3363,7 +3366,6 @@
     scale: 1,
     x: 0,
     y: 0,
-    fitScale: 1,
     min: 0.08,
     max: 12,
     dragging: false,
@@ -3409,18 +3411,14 @@
     lightboxView.pinchWorldY = (center.y - lightboxView.y) / lightboxView.scale;
   }
 
-  function lightboxCanPan() {
-    return lightboxView.scale > lightboxView.fitScale * 1.01;
-  }
-
   function flushLightboxTransform() {
     lightboxView.rafId = 0;
     if (!els.lightboxStage) return;
     els.lightboxStage.style.transform =
       "translate3d(-50%, -50%, 0) translate3d(" +
       lightboxView.x + "px," + lightboxView.y + "px,0) scale(" + lightboxView.scale + ")";
-    if (lightboxView.zoomDirty && els.lightboxZoom) {
-      els.lightboxZoom.textContent = Math.round(lightboxView.scale * 100) + "%";
+    if (lightboxView.zoomDirty && els.lightboxZoomVal) {
+      els.lightboxZoomVal.textContent = Math.round(lightboxView.scale * 100) + "%";
       lightboxView.zoomDirty = false;
     }
   }
@@ -3435,7 +3433,6 @@
     lightboxView.scale = 1;
     lightboxView.x = 0;
     lightboxView.y = 0;
-    lightboxView.fitScale = 1;
     lightboxView.dragging = false;
     lightboxView.pinching = false;
     lightboxView.moved = false;
@@ -3471,7 +3468,6 @@
     }
     const fit = Math.min(bw / size.w, bh / size.h) * 0.98;
     lightboxView.scale = Math.max(lightboxView.min, Math.min(lightboxView.max, fit));
-    lightboxView.fitScale = lightboxView.scale;
     lightboxView.x = 0;
     lightboxView.y = 0;
     applyLightboxTransform(true);
@@ -3496,7 +3492,6 @@
     els.lightboxTitle.textContent = title;
     els.lightboxImage.alt = title;
     els.lightbox.hidden = false;
-    document.documentElement.classList.add("lb-open");
     els.lightboxImage.onload = () => {
       fitLightboxToView();
     };
@@ -3504,7 +3499,6 @@
     if (els.lightboxImage.complete && els.lightboxImage.naturalWidth) {
       fitLightboxToView();
     }
-    els.lightboxClose.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
@@ -3512,11 +3506,9 @@
       cancelAnimationFrame(lightboxView.rafId);
       lightboxView.rafId = 0;
     }
-    resetLightboxView(false);
     els.lightbox.hidden = true;
     els.lightboxImage.removeAttribute("src");
     els.lightboxImage.onload = null;
-    document.documentElement.classList.remove("lb-open");
     lightboxView.dragging = false;
     lightboxView.pinching = false;
     lightboxView.tapOnMask = false;
@@ -3554,21 +3546,15 @@
     if (event.button != null && event.button !== 0 && !(event.touches && event.touches.length)) return;
     event.preventDefault();
     lightboxView.pinching = false;
+    lightboxView.dragging = true;
     lightboxView.moved = false;
     lightboxView.tapOnMask = !(event.target.closest && event.target.closest(".lightbox-stage"));
-    let clientX = event.clientX;
-    let clientY = event.clientY;
+    lightboxView.lastX = event.clientX;
+    lightboxView.lastY = event.clientY;
     if (event.touches && event.touches[0]) {
-      clientX = event.touches[0].clientX;
-      clientY = event.touches[0].clientY;
+      lightboxView.lastX = event.touches[0].clientX;
+      lightboxView.lastY = event.touches[0].clientY;
     }
-    lightboxView.lastX = clientX;
-    lightboxView.lastY = clientY;
-    if (!lightboxCanPan()) {
-      lightboxView.dragging = false;
-      return;
-    }
-    lightboxView.dragging = true;
     els.lightboxBody.classList.add("is-dragging");
   }
 
@@ -3613,17 +3599,16 @@
 
     if (event.touches && event.touches.length === 1 && lightboxView.pinching) {
       lightboxView.pinching = false;
-      if (lightboxCanPan()) {
-        lightboxView.dragging = true;
-        lightboxView.lastX = event.touches[0].clientX;
-        lightboxView.lastY = event.touches[0].clientY;
-        els.lightboxBody.classList.add("is-dragging");
-      }
+      lightboxView.dragging = true;
+      lightboxView.lastX = event.touches[0].clientX;
+      lightboxView.lastY = event.touches[0].clientY;
+      els.lightboxBody.classList.add("is-dragging");
       return;
     }
 
     if (event.touches && event.touches.length > 0) return;
 
+    const wasDragging = lightboxView.dragging;
     const wasPinching = lightboxView.pinching;
     const moved = lightboxView.moved;
     const tapOnMask = lightboxView.tapOnMask;
@@ -3633,7 +3618,7 @@
     els.lightboxBody.classList.remove("is-dragging");
 
     if (event.type && event.type.indexOf("touch") === 0) {
-      if (tapOnMask && !moved && !wasPinching) {
+      if (wasDragging && tapOnMask && !moved && !wasPinching) {
         closeLightbox();
         swallowNextClick();
       }
@@ -3836,12 +3821,8 @@
     els.btnClear.addEventListener("click", clearHistory);
     els.btnDropLegacy.addEventListener("click", dropLegacyData);
     els.itemList.addEventListener("click", onItemAction);
-    els.lightboxClose.addEventListener("click", (event) => {
-      event.stopPropagation();
-      closeLightbox();
-    });
-    els.lightboxReset.addEventListener("click", (event) => {
-      event.stopPropagation();
+    els.btnLightboxClose.addEventListener("click", closeLightbox);
+    els.btnLightboxReset.addEventListener("click", () => {
       resetLightboxView(true);
     });
     els.lightboxBody.addEventListener("wheel", onLightboxWheel, { passive: false });
@@ -3855,19 +3836,17 @@
     els.lightboxBody.addEventListener("dblclick", () => {
       resetLightboxView(true);
     });
+    // 桌面：点半透明遮罩关闭（移动端走 touchend，因 preventDefault 常无 click）
     els.lightbox.addEventListener("click", (event) => {
-      if (lightboxView.moved) {
-        lightboxView.moved = false;
-        return;
-      }
+      if (lightboxView.moved) return;
       if (event.target.closest && (
         event.target.closest(".lightbox-stage") ||
         event.target.closest(".lightbox-bar")
       )) return;
       closeLightbox();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !els.lightbox.hidden) closeLightbox();
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && els.lightbox && !els.lightbox.hidden) closeLightbox();
     });
     window.addEventListener("message", onShellMessage);
     window.addEventListener("online", reconnectNow);
