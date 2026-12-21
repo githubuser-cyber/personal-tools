@@ -3,11 +3,12 @@
  * 同源 GET 一律「先给缓存、后台拉新」：打开秒出、断网可用；页面文件有变化时通知页面提示刷新。
  * 缓存口径整体变动时才需要改 CACHE_NAME，平时发版不用动这里。
  */
-const CACHE_NAME = "pt-cache-v2";
+const CACHE_NAME = "pt-cache-v3";
 const PRECACHE_URLS = [
   "./",
   "./manifest.webmanifest",
   "./assets/pwa.js",
+  "./assets/theme.css",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./tools/weekly-report/",

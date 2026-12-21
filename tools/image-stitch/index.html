@@ -3,36 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#eef2fb" />
+  <meta name="theme-color" content="#f3f6fb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="图片拼接" />
   <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
   <title>图片拼接助手</title>
   <style>
     :root {
-      --bg: #eef2fb;
+      --bg: #f3f6fb;
       --surface: rgba(255, 255, 255, 0.7);
       --surface-strong: rgba(255, 255, 255, 0.88);
       --fill: rgba(241, 245, 252, 0.75);
-      --text: #1e2533;
-      --text-regular: #4a5568;
-      --muted: #8790a3;
-      --placeholder: #a9b0c0;
+      --text: #1a2332;
+      --text-regular: #3d4a5c;
+      --muted: #4e5b6e;
+      --placeholder: #5c6b7e;
       --border: rgba(30, 41, 59, 0.14);
       --border-light: rgba(30, 41, 59, 0.1);
       --border-lighter: rgba(30, 41, 59, 0.07);
       --glass-border: rgba(255, 255, 255, 0.8);
-      --primary: #1677ff;
-      --primary-hover: #3d8bff;
-      --primary-active: #0b5fe0;
-      --primary-soft: rgba(22, 119, 255, 0.09);
-      --primary-soft-border: rgba(22, 119, 255, 0.2);
-      --primary-border: rgba(22, 119, 255, 0.35);
-      --grad: linear-gradient(135deg, #1677ff 0%, #7c5cff 100%);
-      --grad-hover: linear-gradient(135deg, #3d8bff 0%, #8f74ff 100%);
+      --primary: #0b63ce;
+      --primary-hover: #0a56b4;
+      --primary-active: #084890;
+      --primary-soft: rgba(11, 99, 206, 0.09);
+      --primary-soft-border: rgba(11, 99, 206, 0.2);
+      --primary-border: rgba(11, 99, 206, 0.35);
+      --grad: #0b63ce;
+      --grad-hover: #0a56b4;
       --warning: #f59e0b;
       --warning-text: #b45309;
       --warning-soft: rgba(245, 158, 11, 0.1);
@@ -40,8 +41,8 @@
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.08);
       --danger-border: rgba(239, 68, 68, 0.28);
-      --accent: #1677ff;
-      --ok: #1677ff;
+      --accent: #0b63ce;
+      --ok: #0b63ce;
       --radius: 16px;
       --radius-sm: 10px;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(30, 64, 175, 0.07);
@@ -72,21 +73,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 静态渐变光晕；在工具箱里时由外层统一绘制，这里透明 */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(44vmax 44vmax at 6% -6%, rgba(22, 119, 255, 0.26), transparent 70%),
-        radial-gradient(40vmax 40vmax at 104% 8%, rgba(139, 92, 246, 0.22), transparent 70%),
-        radial-gradient(46vmax 46vmax at 62% 112%, rgba(6, 182, 212, 0.16), transparent 70%);
-    }
-
     html.in-shell { background: transparent; }
-    html.in-shell body::before { display: none; }
 
     button, input, select { font: inherit; }
 
@@ -127,10 +114,7 @@
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(120deg, #1e2533 30%, #1677ff 75%, #7c5cff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--text);
     }
 
     .page-head .sub {
@@ -166,7 +150,7 @@
       color: var(--primary);
       background: #fff;
       border-color: var(--primary-border);
-      box-shadow: 0 4px 12px rgba(22, 119, 255, 0.12);
+      box-shadow: 0 4px 12px rgba(11, 99, 206, 0.12);
     }
 
     .btn:active:not(:disabled) { transform: translateY(1px); }
@@ -206,14 +190,14 @@
       color: #fff;
       background: var(--grad);
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(11, 99, 206, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-primary:hover:not(:disabled) {
       color: #fff;
       background: var(--grad-hover);
       border-color: transparent;
-      box-shadow: 0 8px 22px rgba(22, 119, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(11, 99, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-primary:disabled {
@@ -278,7 +262,7 @@
       color: #fff;
       background: var(--grad);
       border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(22, 119, 255, 0.25);
+      box-shadow: 0 4px 10px rgba(11, 99, 206, 0.25);
     }
 
     .panel h2 {
@@ -307,7 +291,7 @@
       gap: 14px;
       padding: 22px 16px;
       background: var(--fill);
-      border: 1.5px dashed rgba(22, 119, 255, 0.28);
+      border: 1.5px dashed rgba(11, 99, 206, 0.28);
       border-radius: 14px;
       cursor: pointer;
       user-select: none;
@@ -324,7 +308,7 @@
 
     .dropzone.is-drag {
       border-style: solid;
-      box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+      box-shadow: 0 0 0 4px rgba(11, 99, 206, 0.12);
     }
 
     .dz-icon {
@@ -336,7 +320,7 @@
       color: #fff;
       background: var(--grad);
       border-radius: 14px;
-      box-shadow: 0 8px 18px rgba(22, 119, 255, 0.26);
+      box-shadow: 0 8px 18px rgba(11, 99, 206, 0.26);
     }
 
     .dz-icon svg {
@@ -419,7 +403,7 @@
     .field input[type="number"]:focus {
       background: #fff;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.15);
     }
 
     .field input[type="color"] {
@@ -601,7 +585,7 @@
 
     .thumb.is-drop-target {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.15);
     }
 
     .thumb-index {
@@ -1073,7 +1057,7 @@
     }
 
     .edit-toolbar .tb:hover {
-      background: rgba(22, 119, 255, 0.08);
+      background: rgba(11, 99, 206, 0.08);
       box-shadow: none;
     }
 
@@ -1286,6 +1270,14 @@
       .switch,
       .switch::after,
       .seg-opt span { transition: none; }
+    }
+
+    /* 常见工具箱收尾：实色标题、清楚焦点、触控高度 */
+    .page-head h1 { background: none; color: var(--text); -webkit-background-clip: unset; background-clip: unset; }
+    .btn, input, select, textarea { caret-color: var(--primary); }
+    ::selection { background: rgba(11, 99, 206, 0.18); }
+    @media (pointer: coarse) {
+      .btn, .btn-sm, .lightbox-bar .btn { min-height: 44px; height: auto; }
     }
   </style>
   <script>

@@ -12,16 +12,16 @@
   const BANNER_CSS = [
     ".pt-update{position:fixed;left:50%;top:calc(var(--pt-banner-top,12px) + env(safe-area-inset-top));z-index:2147483000;",
     "display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:6px 6px 6px 16px;",
-    "font:500 13px/1.4 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#1e2533;",
+    "font:500 13px/1.4 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;color:#1a2332;",
     "background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);border-radius:999px;",
     "box-shadow:0 12px 32px rgba(30,41,90,.18);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);",
     "transform:translateX(-50%);animation:pt-update-in .25s ease-out}",
     ".pt-update-go{height:30px;padding:0 14px;font:inherit;font-weight:600;color:#fff;",
-    "background:linear-gradient(135deg,#1677ff,#7c5cff);border:0;border-radius:999px;cursor:pointer}",
+    "background:#0b63ce;border:0;border-radius:999px;cursor:pointer}",
     ".pt-update-go:hover{filter:brightness(1.08)}",
-    ".pt-update-close{width:30px;height:30px;font:inherit;font-size:18px;line-height:1;color:#8790a3;",
+    ".pt-update-close{width:30px;height:30px;font:inherit;font-size:18px;line-height:1;color:#4e5b6e;",
     "background:transparent;border:0;border-radius:50%;cursor:pointer}",
-    ".pt-update-close:hover{color:#1e2533;background:rgba(30,41,59,.06)}",
+    ".pt-update-close:hover{color:#1a2332;background:rgba(30,41,59,.06)}",
     "@keyframes pt-update-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}",
     "@media (prefers-reduced-motion:reduce){.pt-update{animation:none}}"
   ].join("");

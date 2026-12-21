@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#eef2fb" />
+  <meta name="theme-color" content="#f3f6fb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,34 +12,35 @@
   <link rel="manifest" href="../../manifest.webmanifest" />
   <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
   <title>周报填写助手</title>
   <style>
     :root {
-      --bg: #eef2fb;
+      --bg: #f3f6fb;
       /* 输入框、事项行用实色白底保证好读；面板、底栏等大块用半透明毛玻璃 */
       --surface: #ffffff;
       --glass: rgba(255, 255, 255, 0.7);
       --fill: rgba(241, 245, 252, 0.75);
-      --text: #1e2533;
-      --text-regular: #4a5568;
-      --muted: #8790a3;
-      --placeholder: #a9b0c0;
+      --text: #1a2332;
+      --text-regular: #3d4a5c;
+      --muted: #4e5b6e;
+      --placeholder: #5c6b7e;
       --border: rgba(30, 41, 59, 0.14);
       --border-light: rgba(30, 41, 59, 0.1);
       --border-lighter: rgba(30, 41, 59, 0.07);
       --glass-border: rgba(255, 255, 255, 0.8);
-      --primary: #1677ff;
-      --primary-hover: #3d8bff;
-      --primary-active: #0b5fe0;
-      --primary-soft: rgba(22, 119, 255, 0.09);
-      --primary-soft-border: rgba(22, 119, 255, 0.2);
-      --primary-border: rgba(22, 119, 255, 0.35);
-      --grad: linear-gradient(135deg, #1677ff 0%, #7c5cff 100%);
-      --grad-hover: linear-gradient(135deg, #3d8bff 0%, #8f74ff 100%);
-      --success: #22a35a;
-      --success-text: #15803d;
-      --success-soft: rgba(34, 163, 90, 0.1);
-      --success-border: rgba(34, 163, 90, 0.28);
+      --primary: #0b63ce;
+      --primary-hover: #0a56b4;
+      --primary-active: #084890;
+      --primary-soft: rgba(11, 99, 206, 0.09);
+      --primary-soft-border: rgba(11, 99, 206, 0.2);
+      --primary-border: rgba(11, 99, 206, 0.35);
+      --grad: #0b63ce;
+      --grad-hover: #0a56b4;
+      --success: #1f8a4c;
+      --success-text: #146c3a;
+      --success-soft: rgba(31, 138, 76, 0.1);
+      --success-border: rgba(31, 138, 76, 0.28);
       --warning: #f59e0b;
       --warning-text: #b45309;
       --warning-soft: rgba(245, 158, 11, 0.1);
@@ -73,21 +74,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 静态渐变光晕；在工具箱里时由外层统一绘制，这里透明 */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(44vmax 44vmax at 6% -6%, rgba(22, 119, 255, 0.26), transparent 70%),
-        radial-gradient(40vmax 40vmax at 104% 8%, rgba(139, 92, 246, 0.22), transparent 70%),
-        radial-gradient(46vmax 46vmax at 62% 112%, rgba(6, 182, 212, 0.16), transparent 70%);
-    }
-
     html.in-shell { background: transparent; }
-    html.in-shell body::before { display: none; }
 
     button,
     input,
@@ -138,10 +125,7 @@
     }
 
     .page-head .title-text {
-      background: linear-gradient(120deg, #1e2533 30%, #1677ff 75%, #7c5cff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--text);
     }
 
     .page-head .sub {
@@ -205,7 +189,7 @@
       color: var(--primary);
       background: #fff;
       border-color: var(--primary-border);
-      box-shadow: 0 4px 12px rgba(22, 119, 255, 0.12);
+      box-shadow: 0 4px 12px rgba(11, 99, 206, 0.12);
     }
 
     .btn:active { transform: translateY(1px); }
@@ -236,14 +220,14 @@
       color: #fff;
       background: var(--grad);
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(11, 99, 206, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-primary:hover {
       color: #fff;
       background: var(--grad-hover);
       border-color: transparent;
-      box-shadow: 0 8px 22px rgba(22, 119, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(11, 99, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-accent {
@@ -272,7 +256,7 @@
       border-radius: 9px;
     }
 
-    .btn:hover .count-badge { background: rgba(22, 119, 255, 0.14); }
+    .btn:hover .count-badge { background: rgba(11, 99, 206, 0.14); }
 
     /* —— 填写状态条 —— */
     .banner {
@@ -561,8 +545,10 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-left: 10px;
-      border-left: 2px solid var(--proj-border);
+      padding: 8px 8px 8px 10px;
+      background: var(--proj-bg, transparent);
+      border: 1px solid var(--proj-border, transparent);
+      border-radius: 8px;
     }
 
     /* —— 事项行 —— */
@@ -959,9 +945,8 @@
       line-height: 1.55;
       white-space: nowrap;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border-lighter);
-      border-left: 3px solid var(--proj-text, var(--primary));
+      background: var(--proj-bg, var(--surface));
+      border: 1px solid var(--proj-border, var(--border-lighter));
       border-radius: 6px;
     }
 
@@ -1071,14 +1056,14 @@
       color: #fff;
       background: var(--grad);
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(11, 99, 206, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .dock .btn-dock-copy:hover {
       color: #fff;
       background: var(--grad-hover);
       border-color: transparent;
-      box-shadow: 0 8px 22px rgba(22, 119, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(11, 99, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .scroll-jump {
@@ -1485,6 +1470,14 @@
     @media (prefers-reduced-motion: reduce) {
       .row.is-moved,
       .drawer { animation: none; }
+    }
+
+    /* 常见工具箱收尾：实色标题、清楚焦点、触控高度 */
+    .page-head .title-text { background: none; color: var(--text); -webkit-background-clip: unset; background-clip: unset; }
+    .btn, .text-field, input, textarea, select { caret-color: var(--primary); }
+    ::selection { background: rgba(11, 99, 206, 0.18); }
+    @media (pointer: coarse) {
+      .btn, .btn-sm, .text-field { min-height: 44px; }
     }
   </style>
   <script>

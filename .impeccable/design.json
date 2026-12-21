@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T03:40:00.000Z",
+  "title": "Design System: 个人工具箱",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "工具蓝",
+        "canonical": "#0b63ce",
+        "tonalRamp": ["#084890", "#0a56b4", "#0b63ce", "#3b82d6", "#7aaee6", "#b7d3f2", "#dceaf9", "#f3f6fb"]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "浅底",
+        "canonical": "#f3f6fb",
+        "tonalRamp": ["#1a2332", "#3d4a5c", "#4e5b6e", "#8b97a8", "#c5ced9", "#e4ebf3", "#f3f6fb", "#fbfdff"]
+      }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "正文和表单。" },
+      "title": { "displayName": "Title", "purpose": "首页和工具页标题。" },
+      "label": { "displayName": "Label", "purpose": "提示、标签和次要说明。" }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 39, 78, 0.08)", "purpose": "卡片和面板。" },
+      { "name": "pop", "value": "0 16px 40px rgba(15, 39, 78, 0.16)", "purpose": "提醒和浮层。" }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Tab 指示和卡片悬停。" }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "主操作，如实心蓝发送或进入房间。",
+      "html": "<button class=\"ds-btn-primary\">发送</button>",
+      "css": ".ds-btn-primary { background: #0b63ce; color: #fff; height: 36px; padding: 0 16px; border: none; border-radius: 8px; } .ds-btn-primary:hover { background: #0a56b4; } .ds-btn-primary:focus-visible { outline: 2px solid #0b63ce; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "首页工具卡片和工具页面板。",
+      "html": "<article class=\"ds-card\"><strong>周报填写</strong><p>边填边整理</p></article>",
+      "css": ".ds-card { background: #fff; border: 1px solid rgba(26,35,50,0.12); border-radius: 12px; padding: 22px; box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 24px rgba(15,39,78,0.08); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "常见工具箱",
+    "overview": "这是用户选定的常见浅色工具箱：浅灰蓝底、白卡片、实心蓝按钮、玻璃顶栏。页面先让人找到工具和当前任务，外观保持这一类产品已经熟悉的样子。",
+    "keyCharacteristics": ["浅底上的白卡片", "实心蓝主按钮", "玻璃顶栏", "中文操作界面"],
+    "rules": [{ "name": "The One Blue Rule", "body": "主操作和当前选择只用工具蓝，不用紫蓝渐变。", "section": "colors" }],
+    "dos": ["Do 保持浅底、白卡片、蓝按钮和玻璃顶栏。", "Do 说明文字使用 #4e5b6e 或更深，保证浅底可读。", "Do 主按钮使用实心 #0b63ce。"],
+    "donts": ["Don't 把标题做成渐变字。", "Don't 用紫蓝渐变当主按钮。", "Don't 为了换皮改工具逻辑、文案或确认步骤。"]
+  }
+}
